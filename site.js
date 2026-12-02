@@ -149,8 +149,8 @@
       </nav>
     </div>`;
   const setupLeadForm = (form, getInterest) => {
-    const isListy = form.dataset.source === 'listy';
-    if (!isListy) form.insertAdjacentHTML('beforeend', contactAlternatives);
+    const isCampaign = ['listy', 'landing-500'].includes(form.dataset.source);
+    if (!isCampaign) form.insertAdjacentHTML('beforeend', contactAlternatives);
     const status = form.querySelector('.form-status');
     const submit = form.querySelector('[type="submit"]');
     const nameField = form.elements.name;
@@ -258,13 +258,13 @@
       if (!form.reportValidity()) return;
       const fields = new FormData(form);
       const name = String(fields.get('name') || '').trim();
-      const interest = getInterest();
-      const attribution = isListy ? leadAttribution() : {};
+      const interest = String(fields.get('interest') || getInterest());
+      const attribution = isCampaign ? leadAttribution() : {};
       const signature = JSON.stringify([name,national,interest,attribution]);
       if (previousPayload && previousPayload !== signature) requestId = newRequestId();
       previousPayload = signature;
       const payload = {name,phone:'+375'+national,interest,request_id:requestId,source:form.dataset.source || 'popup',page:location.pathname,consent:fields.get('consent') === 'on',website:String(fields.get('website') || ''),tts:Math.round((performance.now()-opened)/1000)};
-      if (isListy) payload.attribution = attribution;
+      if (isCampaign) payload.attribution = attribution;
       submitting = true; submit.disabled = true;
       status.className = 'form-status'; status.textContent = 'Отправляем заявку…';
       const controller = new AbortController();
@@ -272,7 +272,7 @@
       try {
         const response = await fetch(`${base}lead.php`, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
         const data = await response.json();
-        if (!response.ok || !data.ok || (isListy && typeof data.accepted !== 'boolean')) throw new Error('Submission unavailable');
+        if (!response.ok || !data.ok || (isCampaign && typeof data.accepted !== 'boolean')) throw new Error('Submission unavailable');
         status.className = 'form-status success';
         status.textContent = 'Спасибо! Заявка принята. Скоро свяжемся с вами.';
         form.reset();

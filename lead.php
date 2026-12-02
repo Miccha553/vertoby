@@ -37,7 +37,8 @@ $source = $input['source'] ?? 'popup';
 $requestId = $input['request_id'] ?? bin2hex(random_bytes(16));
 if (!preg_match('/\A[a-f0-9]{32}\z/', $requestId) || !preg_match('/\A[a-z0-9-]{1,60}\z/', $source)) reply(422, false);
 $attribution = [];
-if ($source === 'listy') {
+$isCampaign = in_array($source, ['listy', 'landing-500'], true);
+if ($isCampaign) {
     $campaignFields = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'fbclid', 'gclid', 'yclid'];
     $campaign = $input['attribution'] ?? [];
     if (!is_array($campaign) || array_diff(array_keys($campaign), $campaignFields)) reply(422, false);
@@ -104,7 +105,7 @@ $leadPath = $leadDir . '/' . $requestId . '.json';
 $lock = @fopen($leadDir . '/' . $requestId . '.lock', 'c');
 if (!$lock || !flock($lock, LOCK_EX)) reply(503, false);
 $leadFields = [$name, $phone, $interest, $page, $source];
-if ($source === 'listy') $leadFields[] = $attribution;
+if ($isCampaign) $leadFields[] = $attribution;
 $fingerprint = hash('sha256', json_encode($leadFields, JSON_UNESCAPED_UNICODE));
 if (is_file($leadPath)) {
     $previous = json_decode((string)@file_get_contents($leadPath), true);

@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light;
+  font-family: Manrope, "Segoe UI", Arial, sans-serif;
+  color: #281e30;
+  background: #fcfaf6;
+  --violet: #583398;
+  --line: #ded8d2;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { width: min(1190px, calc(100% - 64px)); margin-inline: auto; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #6d4bc3; outline-offset: 3px; }
+.mast, footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.mast { min-height: 83px; }
+.mast img { display: block; width: 110px; height: auto; }
+.phone { font-size: .94rem; font-weight: 720; text-decoration: none; }
+.spread { display: grid; grid-template-columns: 1.16fr 1fr; background: white; border: 1px solid var(--line); }
+.poster {
+  display: flex; flex-direction: column; overflow: hidden;
+  min-width: 0; background: #ffc9a6;
+}
+.runner { display: block; width: 100%; height: auto; aspect-ratio: 1.43; object-fit: cover; object-position: center bottom; margin-top: auto; mask-image: linear-gradient(transparent, black 5%); }
+.poster-copy { order: -1; padding: clamp(24px, 3vw, 44px) clamp(24px, 3.2vw, 48px) 0; }
+h1, h2, p { margin: 0; }
+h1 { max-width: 15ch; font-size: clamp(2.4rem, 4.7vw, 4.5rem); line-height: 1.02; letter-spacing: -.06em; font-weight: 800; }
+h1 span { display: block; color: var(--violet); }
+.jump { display: none; }
+.brief { align-self: center; min-width: 0; padding: clamp(26px, 3.6vw, 54px); scroll-margin-top: 16px; }
+h2 { font-size: clamp(1.7rem, 2.8vw, 2.45rem); letter-spacing: -.045em; line-height: 1.13; }
+.intro { color: #554c56; line-height: 1.5; margin: 12px 0 24px; }
+fieldset { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.services legend, .field { font-weight: 730; font-size: .93rem; }
+.options { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 17px; }
+.options label { display: flex; align-items: center; gap: 8px; padding: 10px 12px; min-height: 44px; border: 1px solid #c9c0cb; border-radius: 6px; cursor: pointer; font-size: .93rem; font-weight: 650; }
+.options label:has(input:checked) { background: #f0eafa; border-color: var(--violet); color: #412475; }
+input { accent-color: var(--violet); }
+.options input, .consent input { width: 17px; height: 17px; margin: 0; flex: none; }
+.field { display: block; margin-bottom: 14px; }
+.field input { display: block; width: 100%; margin-top: 5px; padding: 11px 13px; font: inherit; font-size: 1rem; font-weight: 500; border: 1px solid #bdb5bd; border-radius: 5px; color: inherit; background: white; }
+.consent { display: flex; align-items: flex-start; gap: 10px; font-size: .81rem; line-height: 1.45; color: #554c56; margin: 17px 0; }
+.consent input { margin-top: 2px; }
+button { display: flex; width: 100%; gap: 1em; justify-content: space-between; align-items: center; padding: 14px 18px; border: 0; border-radius: 5px; background: var(--violet); color: white; font: inherit; font-weight: 760; cursor: pointer; }
+button:hover { background: #452579; }
+button:disabled { opacity: .7; }
+.form-status:not(:empty), .fallback { margin-top: 12px; line-height: 1.45; }
+.form-status.error { color: #852d25; }
+.form-status.success { color: #216043; }
+.all-fields:disabled, .all-fields:not(:disabled) ~ .fallback { display: none; }
+footer { padding-block: 22px; color: #625a62; font-size: .8rem; }
+@media (max-width: 800px) {
+  .wrap { width: min(590px, calc(100% - 32px)); }
+  .mast { min-height: 64px; }
+  .mast img { width: 92px; }
+  .spread { grid-template-columns: 1fr; }
+  .poster-copy { padding: 22px 22px 0; }
+  h1 { font-size: clamp(2.15rem, 8.5vw, 3.35rem); max-width: none; }
+  .jump { display: inline-flex; gap: .55em; align-items: center; min-height: 44px; font-size: .94rem; font-weight: 750; }
+  .brief { padding: 26px 20px; }
+  footer { flex-wrap: wrap; }
+}
+@media (max-width: 360px) {
+  .wrap { width: calc(100% - 20px); }
+  .poster-copy { padding: 16px 16px 0; }
+  .brief { padding-inline: 15px; }
+}
