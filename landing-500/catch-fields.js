@@ -5,15 +5,11 @@
 
   const note = game.querySelector('.chase-note');
   const score = note.querySelector('.chase-score');
-  const toggle = note.querySelector('button');
   const fields = [...game.querySelectorAll('.field')];
 
   function update() {
     const caught = fields.filter(field => field.hasAttribute('data-caught')).length;
-    const paused = game.dataset.mode === 'pause';
-    score.textContent = paused ? 'Движение выключено' : `Поймано: ${caught} из ${fields.length}`;
-    toggle.textContent = paused ? 'Включить игру' : 'Остановить оба';
-    toggle.disabled = caught === fields.length;
+    score.textContent = `Поймано: ${caught} из ${fields.length}`;
   }
 
   function catchField(event) {
@@ -25,10 +21,6 @@
 
   // Freeze the actual target before the browser places the caret or opens the keyboard.
   for (const type of ['pointerdown', 'focusin', 'input']) game.addEventListener(type, catchField);
-  toggle.addEventListener('click', () => {
-    game.dataset.mode = game.dataset.mode === 'play' ? 'pause' : 'play';
-    update();
-  });
   for (const field of fields) {
     const input = field.querySelector('input');
     if (input.value || input === document.activeElement) field.dataset.caught = '';

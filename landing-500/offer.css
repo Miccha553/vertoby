@@ -51,11 +51,6 @@ button:disabled { opacity: .7; }
 }
 .chase-note p { flex: 1 1 140px; }
 .chase-score { display: block; font-weight: 720; font-variant-numeric: tabular-nums; }
-.chase-note button {
-  width: 9em; min-height: 44px; padding: 4px; justify-content: center; background: transparent; color: inherit;
-  text-decoration: underline; text-underline-offset: .2em;
-}
-.chase-note button:disabled { visibility: hidden; }
 @media (prefers-reduced-motion: no-preference) {
   .chase[data-mode] { --run: clamp(36px, 9vw, 72px); }
   .chase[data-mode] .field {
