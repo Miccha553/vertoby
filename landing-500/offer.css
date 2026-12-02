@@ -44,6 +44,32 @@ input { accent-color: var(--violet); }
 button { display: flex; width: 100%; gap: 1em; justify-content: space-between; align-items: center; padding: 14px 18px; border: 0; border-radius: 5px; background: var(--violet); color: white; font: inherit; font-weight: 760; cursor: pointer; }
 button:hover { background: #452579; }
 button:disabled { opacity: .7; }
+.chase-note:not([hidden]) {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px;
+  margin-bottom: 12px; padding: 8px 10px; border-left: 3px solid #8a67bb;
+  background: #f5f0fa; color: #412475; font-size: .84rem; line-height: 1.4;
+}
+.chase-note p { flex: 1 1 140px; }
+.chase-score { display: block; font-weight: 720; font-variant-numeric: tabular-nums; }
+.chase-note button {
+  width: 9em; min-height: 44px; padding: 4px; justify-content: center; background: transparent; color: inherit;
+  text-decoration: underline; text-underline-offset: .2em;
+}
+.chase-note button:disabled { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .chase[data-mode] { --run: clamp(36px, 9vw, 72px); }
+  .chase[data-mode] .field {
+    width: calc(100% - var(--run));
+    animation: field-run 2.8s ease-in-out infinite alternate paused;
+  }
+  .chase[data-mode] .field:last-child { animation-direction: alternate-reverse; animation-duration: 3.2s; }
+  .chase[data-mode="play"][data-visible] .field:not([data-caught]) { animation-play-state: running; }
+  .chase [data-caught] input { border-color: var(--violet); }
+  @keyframes field-run {
+    from { transform: translateX(0); }
+    to { transform: translateX(var(--run)); }
+  }
+}
 .form-status:not(:empty), .fallback { margin-top: 12px; line-height: 1.45; }
 .form-status.error { color: #852d25; }
 .form-status.success { color: #216043; }
