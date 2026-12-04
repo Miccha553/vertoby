@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="План тестовой рекламы в Meta для привлечения новых питомников в каталог BREED Show в Беларуси.">
+  <meta name="description" content="План тестовой рекламы BREED Show для заводчиков в Беларуси. Девять рекламных мотивов, регистрация на платформе и отдельный тест платного лендинга.">
   <title>BREED Show — план рекламного теста в Meta</title>
   <!--
 Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
@@ -341,31 +341,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .pitch-side p { margin-top: 6px; color: var(--muted); }
     .pitch-side > div + div { border-top: 1px solid var(--line); padding-top: 18px; }
 
-    .ad-examples, .creative-gallery { border-top: 1px solid var(--line); }
-    .creative-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      align-items: start;
-    }
-    .creative-grid img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 12px;
-    }
+    .ad-examples { border-top: 1px solid var(--line); }
     .ad-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
     }
     .ad-example {
-      padding: clamp(18px, 2.8vw, 30px);
+      overflow: hidden;
       border: 1px solid var(--line);
       border-radius: var(--radius);
       background: var(--white);
     }
-    .ad-example p { margin-top: 10px; color: var(--muted); }
+    .ad-example img { display: block; width: 100%; height: auto; }
+    .ad-copy { padding: clamp(18px, 2.8vw, 30px); }
+    .ad-copy p { margin-top: 10px; color: var(--muted); }
+    .ad-copy .ad-note {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: .875rem;
+    }
+    .ad-note a { color: var(--purple); }
 
     .footer {
       display: flex;
@@ -394,7 +392,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .masthead .nav-action { padding-inline: 12px; }
       .masthead nav { gap: 3px; }
       .wordmark span { display: none; }
-      .pitch, .ad-grid, .creative-grid { grid-template-columns: 1fr; }
+      .pitch, .ad-grid { grid-template-columns: 1fr; }
       .pitch-side { padding: 6px 0 0; }
       .numbers > div { padding-inline: 12px; }
     }
@@ -428,7 +426,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .hero-actions { display: none; }
       .section { padding-block: 24pt; }
       .section-title { break-after: avoid; }
-      .budget, .pitch-main, .ad-example, .creative-grid img { break-inside: avoid; }
+      .budget, .pitch-main, .ad-example { break-inside: avoid; }
     }
   </style>
 </head>
@@ -438,9 +436,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <p class="wordmark">BREED Show <span>Питомники</span></p>
     <nav aria-label="Разделы отчёта">
       <a href="#approach">Подход</a>
-      <a href="#dog-creatives">Собаки</a>
-      <a href="#cat-creatives">Кошки</a>
-      <a href="#ad-examples">Объявления</a>
+      <a href="#ad-examples">Креативы и тексты</a>
       <a class="nav-action" href="#budget">Бюджет</a>
     </nav>
   </header>
@@ -448,101 +444,123 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <main id="content">
     <section class="hero wrap" aria-labelledby="report-title">
       <p class="eyebrow">План теста в Meta · Беларусь</p>
-      <h1 id="report-title">Новые питомники <span class="accent">на BREED Show</span></h1>
-      <p class="hero-copy">Предложим заводчикам собак и кошек добавить свой питомник в каталог BREED Show. Из объявления ведём на главную и проверяем, сколько новых заводчиков дойдут от регистрации до добавления питомника.</p>
+      <h1 id="report-title">BREED Show <span class="accent">для заводчиков</span></h1>
+      <p class="hero-copy">Проверим, что побуждает заводчиков собак и кошек зарегистрироваться в BREED Show. Покажем, как вести работу питомника, представить её результаты и создать свой сайт.</p>
       <div class="hero-actions">
-        <a class="button" href="#budget">Бюджет и прогноз</a>
+        <a class="button" href="#budget">Бюджет и ориентиры</a>
         <a class="text-action" href="#approach">Кому покажем</a>
       </div>
     </section>
 
     <section class="budget wrap" id="budget" aria-labelledby="budget-title">
       <p class="eyebrow">Тест на 7 дней</p>
-      <h2 id="budget-title">Бюджет и прогноз</h2>
+      <h2 id="budget-title">Бюджет и ориентиры</h2>
       <dl class="numbers">
         <div><dt>Рекламный бюджет</dt><dd>100<small>$</small></dd></div>
-        <div><dt>Ориентир по цене регистрации аккаунта</dt><dd>30–40 <small>BYN</small></dd></div>
+        <div><dt>Ориентир по рекламным расходам на одну оплату лендинга</dt><dd>30–40 <small>BYN</small></dd></div>
       </dl>
-      <p class="budget-foot">Главный показатель — число аккаунтов, зарегистрированных из этой кампании и добавивших свой первый питомник. Каждый аккаунт считаем один раз. Отдельно считаем все завершённые регистрации из рекламы. Перед запуском проверяем, что регистрация и добавление питомника связаны с одним аккаунтом и этой кампанией.</p>
+      <p class="budget-foot">В предыдущем тесте Instagram регистрация заводчика в Беларуси стоила около $1 по данным команды BREED Show. В новом тесте отдельно считаем завершённые регистрации заводчиков и подтверждённые оплаты лендинга.</p>
+      <p class="budget-foot">Предлагаем начать с двух объявлений на регистрацию по $20 каждое — про экономию времени и годы работы питомника. На тест лендинга выделяем $40. Оставшиеся $20 распределяем после первых результатов.</p>
     </section>
 
     <section class="section wrap" id="approach" aria-labelledby="approach-title">
       <div class="section-title">
         <p class="eyebrow">Предложение и аудитория</p>
-        <h2 id="approach-title">Питомник в каталоге BREED Show</h2>
-        <p>Заводчик может представить свой питомник в каталоге и делиться ссылкой на его профиль.</p>
+        <h2 id="approach-title">Платформа для работы питомника</h2>
+        <p>BREED Show помогает заводчикам вести данные о питомцах, представлять племенную работу будущим владельцам и создавать сайт питомника на основе данных из кабинета.</p>
       </div>
       <div class="pitch">
         <div class="pitch-main">
-          <p class="eyebrow">Предложение для заводчика</p>
-          <h3>Добавьте свой питомник в каталог</h3>
-          <p>На главной заводчик нажимает «Добавить питомник в каталог» и переходит к регистрации. Дальше подсказки в кабинете помогают ему освоить платформу.</p>
+          <p class="eyebrow">Что получает заводчик</p>
+          <h3>Данные питомника в одном кабинете</h3>
+          <p>Производители, помёты и родословные помогают вести работу питомника. Его историю и результаты можно показать в профиле.</p>
         </div>
         <div class="pitch-side">
           <div>
             <h3>Кому покажем</h3>
-            <p>Действующим заводчикам собак и кошек в Беларуси. В объявлениях покажем, как выглядит профиль питомника и с чего начать.</p>
+            <p>Действующим заводчикам собак и кошек в Беларуси.</p>
           </div>
           <div>
-            <h3>Куда ведёт объявление</h3>
-            <p>На <a href="https://breed.show/">главную BREED Show</a>, где заводчик может начать добавление питомника.</p>
+            <h3>Путь для регистрации</h3>
+            <p>Объявления о платформе ведут на <a href="https://breed.show/">главную BREED Show</a>. Кнопка «Добавить питомник в каталог» открывает форму регистрации. После регистрации подсказки в кабинете помогают начать работу.</p>
           </div>
           <div>
-            <h3>Отдельный тест для лендинга</h3>
-            <p>Платный лендинг можно предложить заводчикам, которым нужна отдельная страница питомника. В таком тесте измерим рекламные расходы на одну оплату.</p>
+            <h3>Путь для платного лендинга</h3>
+            <p>Объявление про свой сайт ведёт на <a href="https://breed.show/website/landing">страницу создания лендинга</a>. Результат этого теста оцениваем по подтверждённым оплатам.</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section wrap creative-gallery" id="dog-creatives" aria-labelledby="dog-creatives-title">
-      <div class="section-title">
-        <h2 id="dog-creatives-title">Креативы для заводчиков собак</h2>
-      </div>
-      <div class="creative-grid">
-        <img src="images/dogs-blanket.webp" width="1122" height="1402" loading="eager"
-             alt="Два бигля на пледе. Добавьте питомник в каталог. Создайте профиль и делитесь ссылкой с клиентами.">
-        <img src="images/dog-closeup.webp" width="500" height="624" loading="eager"
-             alt="Щенок бигля у камеры. Добавьте питомник в каталог. Создайте профиль и делитесь ссылкой с клиентами.">
-        <img src="images/dogs-playing.webp" width="500" height="624" loading="eager"
-             alt="Щенки играют на ковре. Ваш питомник в каталоге BREED SHOW.">
-        <img src="images/dogs-asleep.webp" width="500" height="624" loading="eager"
-             alt="Два спящих корги. Профиль питомника по одной ссылке.">
-      </div>
-    </section>
-
-    <section class="section wrap creative-gallery" id="cat-creatives" aria-labelledby="cat-creatives-title">
-      <div class="section-title">
-        <h2 id="cat-creatives-title">Креативы для заводчиков кошек</h2>
-      </div>
-      <div class="creative-grid">
-        <img src="images/cats-blanket.webp" width="1122" height="1402" loading="eager"
-             alt="Два котёнка на пледе. Добавьте питомник в каталог. Создайте профиль и делитесь ссылкой с клиентами.">
-        <img src="images/cat-closeup.webp" width="1122" height="1402" loading="eager"
-             alt="Полосатый котёнок у камеры. Добавьте питомник в каталог. Создайте профиль и делитесь ссылкой с клиентами.">
-        <img src="images/cats-playing.webp" width="1122" height="1402" loading="eager"
-             alt="Котята играют на ковре. Ваш питомник в каталоге BREED SHOW.">
-        <img src="images/cats-asleep.webp" width="1122" height="1402" loading="eager"
-             alt="Два спящих серых котёнка. Профиль питомника по одной ссылке.">
       </div>
     </section>
 
     <section class="section wrap ad-examples" id="ad-examples" aria-labelledby="ad-examples-title">
       <div class="section-title">
-        <h2 id="ad-examples-title">Примеры текстов объявлений</h2>
+        <h2 id="ad-examples-title">Креативы и тексты объявлений</h2>
       </div>
       <div class="ad-grid">
         <article class="ad-example">
-          <h3>Добавьте питомник в каталог</h3>
-          <p>Ведёте питомник собак или кошек? Представьте его в каталоге BREED Show, чтобы посетители могли узнать о вашем питомнике. Откройте главную страницу и нажмите «Добавить питомник в каталог».</p>
+          <img src="images/motives/pride.webp" width="1122" height="1402" loading="eager" alt="Два бигля отдыхают на пледе рядом с телефоном.">
+          <div class="ad-copy">
+            <h3>За красивыми питомцами стоят годы вашей работы</h3>
+            <p>Подбор производителей, родословные и история помётов. Расскажите будущим владельцам, какой труд стоит за вашим питомником, и покажите его историю в BREED Show.</p>
+          </div>
         </article>
         <article class="ad-example">
-          <h3>Профиль питомника по одной ссылке</h3>
-          <p>Когда вас спрашивают о питомнике, отправьте ссылку на его профиль. Её можно разместить в соцсетях или отправить в личном сообщении. Чтобы создать профиль, добавьте питомник в каталог BREED Show.</p>
+          <img src="images/motives/routine.webp" width="832" height="1040" loading="eager" alt="Два мейн-куна на диване рядом с блокнотом.">
+          <div class="ad-copy">
+            <h3>Больше времени на питомцев, меньше — на рутину</h3>
+            <p>Соберите данные о производителях, помётах и родословных в одном кабинете. В BREED Show можно открыть нужную карточку, когда вы планируете племенную работу или отвечаете на вопросы о питомце.</p>
+          </div>
         </article>
         <article class="ad-example">
-          <h3>Познакомьте будущих владельцев с питомником</h3>
-          <p>За каждым питомником своя история. Расскажите о вашем подходе к разведению тем, кто знакомится с заводчиками в каталоге BREED Show. На главной нажмите «Добавить питомник в каталог».</p>
+          <img src="images/motives/professional.webp" width="1122" height="1402" loading="eager" alt="Золотистый ретривер лежит рядом с рабочим столом заводчика.">
+          <div class="ad-copy">
+            <h3>Для тех, кто занимается разведением всерьёз</h3>
+            <p>Ведёте питомник собак или кошек? В BREED Show есть рабочий кабинет для заводчиков. Начните со сведений о производителях и помётах, которыми вы пользуетесь в племенной работе.</p>
+          </div>
+        </article>
+        <article class="ad-example">
+          <img src="images/motives/recognition.webp" width="1122" height="1402" loading="eager" alt="Заводчица расчёсывает мейн-куна у окна.">
+          <div class="ad-copy">
+            <h3>Пусть за вашим именем стоит ваша работа</h3>
+            <p>Что вы хотите рассказать будущим владельцам о своём питомнике? Представьте свой опыт, подход к разведению и результаты работы в профиле BREED Show.</p>
+          </div>
+        </article>
+        <article class="ad-example">
+          <img src="images/motives/heritage.webp" width="1122" height="1402" loading="eager" alt="Серая кошка рядом с бумажными фотографиями питомцев.">
+          <div class="ad-copy">
+            <h3>Вы создаёте историю породы</h3>
+            <p>История питомника складывается из поколений. Сохраняйте родословные и историю помётов в BREED Show, чтобы возвращаться к ним при планировании племенной работы.</p>
+          </div>
+        </article>
+        <article class="ad-example">
+          <img src="images/motives/title.webp" width="1122" height="1402" loading="eager" alt="Шелти на пледе рядом с синей выставочной розеткой.">
+          <div class="ad-copy">
+            <h3>Получили новый титул? Обновите информацию всего один раз</h3>
+            <p>Добавьте новый титул в карточку питомца в BREED Show. Сведения о его достижениях будут под рукой, когда вы рассказываете о питомце или работе питомника.</p>
+            <p class="ad-note">Перед запуском проверим, где отображается новый титул после обновления карточки.</p>
+          </div>
+        </article>
+        <article class="ad-example">
+          <img src="images/motives/website.webp" width="1122" height="1402" loading="eager" alt="Иллюстрация страницы питомника с двумя котятами.">
+          <div class="ad-copy">
+            <h3>Ваш сайт. Ваши правила</h3>
+            <p>Создайте отдельную страницу питомника из данных кабинета BREED Show. Посмотрите предварительную версию, настройте оформление и опубликуйте лендинг, когда он будет готов.</p>
+            <p class="ad-note"><a href="https://breed.show/website/landing">Открыть страницу создания лендинга</a></p>
+          </div>
+        </article>
+        <article class="ad-example">
+          <img src="images/motives/by-breeders.webp" width="1122" height="1402" loading="eager" alt="Заводчик взвешивает рыжего котёнка, рядом второй котёнок.">
+          <div class="ad-copy">
+            <h3>Создано заводчиками для заводчиков</h3>
+            <p>BREED Show создан с учётом того, как работает питомник. Ведите сведения о питомцах, помётах и родословных в рабочем кабинете для заводчиков собак и кошек.</p>
+          </div>
+        </article>
+        <article class="ad-example">
+          <img src="images/motives/social.webp" width="1122" height="1402" loading="eager" alt="Два щенка корги, один подошёл близко к камере.">
+          <div class="ad-copy">
+            <h3>Ваш питомник достоин большего, чем страница в соцсетях</h3>
+            <p>Публикации в соцсетях знакомят людей с питомником. Соберите его историю и результаты вашей работы в профиле BREED Show и дайте будущим владельцам ссылку на него.</p>
+          </div>
         </article>
       </div>
     </section>
