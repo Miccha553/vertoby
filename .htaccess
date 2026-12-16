@@ -1,0 +1,6 @@
+# Keep supplementary campaign URLs on HTTPS when adding a trailing slash.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_URI} ^/ads-free(?:/(?:portfolio|privacy-policy))?$
+  RewriteRule ^ https://verto.by%{REQUEST_URI}/ [R=301,L,NE]
+</IfModule>
