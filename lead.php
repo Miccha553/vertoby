@@ -37,7 +37,17 @@ $source = $input['source'] ?? 'popup';
 $requestId = $input['request_id'] ?? bin2hex(random_bytes(16));
 if (!preg_match('/\A[a-f0-9]{32}\z/', $requestId) || !preg_match('/\A[a-z0-9-]{1,60}\z/', $source)) reply(422, false);
 $attribution = [];
-$isCampaign = in_array($source, ['listy', 'landing-500'], true);
+$isCampaign = in_array($source, ['listy', 'landing-500', 'ads-free'], true);
+$campaignDetails = [];
+if ($source === 'ads-free') {
+    $message = $input['message'] ?? '';
+    $method = $input['contact_method'] ?? 'call';
+    $language = $input['lang'] ?? 'ru';
+    if (!is_string($message) || !preg_match('/\A.{0,1800}\z/su', $message) || preg_match('/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/', $message)) reply(422, false);
+    if (!in_array($method, ['call', 'telegram', 'viber', 'whatsapp'], true) || !in_array($language, ['ru', 'en'], true)) reply(422, false);
+    $campaignDetails = ['message' => trim($message), 'contact_method' => $method, 'lang' => $language];
+    if ($name === '') $name = $rawName = 'Без имени';
+}
 if ($isCampaign) {
     $campaignFields = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'fbclid', 'gclid', 'yclid'];
     $campaign = $input['attribution'] ?? [];
@@ -106,6 +116,7 @@ $lock = @fopen($leadDir . '/' . $requestId . '.lock', 'c');
 if (!$lock || !flock($lock, LOCK_EX)) reply(503, false);
 $leadFields = [$name, $phone, $interest, $page, $source];
 if ($isCampaign) $leadFields[] = $attribution;
+if ($campaignDetails) $leadFields[] = $campaignDetails;
 $fingerprint = hash('sha256', json_encode($leadFields, JSON_UNESCAPED_UNICODE));
 if (is_file($leadPath)) {
     $previous = json_decode((string)@file_get_contents($leadPath), true);
@@ -138,12 +149,33 @@ $record = [
     'delivery' => ['status' => 'pending'],
 ];
 if ($attribution) $record['attribution'] = $attribution;
+if ($campaignDetails) $record = array_merge($record, $campaignDetails);
 if (!saveLead($leadPath, $record)) reply(503, false);
 
 $text = "Новая заявка с verto.by\n\nИмя: " . $name . "\nТелефон: " . $phone . "\nЗадача: " . $interest . "\nСтраница: " . $page . "\nНомер заявки: " . $requestId;
+if ($campaignDetails) {
+    $methods = ['call' => 'Позвонить', 'telegram' => 'Telegram', 'viber' => 'Viber', 'whatsapp' => 'WhatsApp'];
+    $text .= "\nСпособ связи: " . $methods[$campaignDetails['contact_method']] . "\nЯзык: " . $campaignDetails['lang'];
+    if ($campaignDetails['message'] !== '') $text .= "\n\nОписание задачи:\n" . $campaignDetails['message'];
+}
 if ($attribution) {
     $text .= "\n\nРекламная атрибуция";
     foreach ($attribution as $key => $value) $text .= "\n" . $key . ': ' . $value;
+}
+// Keep Telegram within its UTF-16 message limit; the private record retains all details.
+if ($campaignDetails) {
+    preg_match_all('/./us', $text, $characters);
+    $units = 0;
+    $preview = '';
+    foreach ($characters[0] as $character) {
+        $cost = strlen($character) === 4 ? 2 : 1;
+        if ($units + $cost > 3800) {
+            $text = $preview . "\n… Полная заявка сохранена на хостинге.";
+            break;
+        }
+        $preview .= $character;
+        $units += $cost;
+    }
 }
 $body = json_encode(['chat_id' => (string)$chat, 'text' => $text, 'disable_web_page_preview' => true], JSON_UNESCAPED_UNICODE);
 $delivered = false;

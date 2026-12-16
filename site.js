@@ -78,7 +78,7 @@
     setCaseRegion(document.querySelector('[data-case-filter].is-active')?.dataset.caseFilter || 'belarus');
   }
 
-  const projectNames = {1:'MADMEN',2:'Lux Cleaning',3:'Ivan Shavel',4:'Кухоника',5:'Eliza Hair Studio',6:'СТО на Старовиленской',7:'Колорадо',8:'Парк номер 1',9:"Maison L’Éphémère",10:"Nordisk Kaffe Roasteri",11:"Scuderia Corvo",12:"Val d’Hérens Lodges",13:"Vanguard Barber",14:"Æther Home Intelligence",15:"Ironwood & Keg",16:"LaSalle & Company Advisors",17:"Monolith NYC",18:"Sundown Foam & Resin",19:"MD Wear",20:"New Way"};
+  const projectNames = {1:'MADMEN',2:'Lux Cleaning',3:'Ivan Shavel',4:'Кухоника',5:'Eliza Hair Studio',6:'СТО на Старовиленской',7:'Колорадо',8:'Парк номер 1',9:"Maison L’Éphémère",10:"Nordisk Kaffe Roasteri",11:"Scuderia Corvo",12:"Val d’Hérens Lodges",13:"Vanguard Barber",14:"Æther Home Intelligence",15:"Ironwood & Keg",16:"LaSalle & Company Advisors",17:"Monolith NYC",18:"Sundown Foam & Resin",19:"MD Wear",20:"New Way",21:'China Shop Online',22:'ALIBI',23:'StuntTech'};
   const dialog = document.getElementById('project-dialog');
   const fullImage = document.getElementById('project-full-image');
   let lastProjectButton;
