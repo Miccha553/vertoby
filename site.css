@@ -293,3 +293,6 @@
   .lead-form>p.lead-form-intro{font-size:15px}
   .contact-alternatives a{flex-direction:column;gap:6px;min-height:62px;font-size:13px}
 }
+
+/* Keep the motorcycle illustration fully visible inside the case preview. */
+.case-image-okolomota{object-fit:contain;object-position:center;background:#111014}
